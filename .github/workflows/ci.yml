@@ -61,7 +61,7 @@ jobs:
       - run: npm run test:smoke
       - run: npm pack
       - if: matrix.node == 24
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: package
           path: packages/litesearch/*.tgz
