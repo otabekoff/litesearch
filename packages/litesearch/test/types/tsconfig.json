@@ -8,5 +8,5 @@
     "lib": ["es2022", "esnext.disposable", "dom"],
     "skipLibCheck": false
   },
-  "files": ["usage.ts"]
+  "files": ["usage.ts", "usage-cjs.cts"]
 }

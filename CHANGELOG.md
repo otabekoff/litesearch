@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- **Fixed:** TypeScript types for CommonJS (`require`) users. CommonJS
+  TypeScript files (`.cts`, or `module: node16`/`nodenext` CommonJS projects)
+  could not use the types: `node16` refused the import (TS1471) and `nodenext`
+  typed `LiteSearch` as not constructable. The package now ships CommonJS
+  declarations (`types/*.d.cts`) for its `require` entry points. (#13)
+- `require('@mohirlab/litesearch').LiteSearch` now works, like the ES module's
+  named export.
+
 ## 0.1.0 (2026-12-04)
 
 First release: a Rust port of MiniSearch 7.2.0.
