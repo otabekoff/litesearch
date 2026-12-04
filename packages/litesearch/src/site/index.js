@@ -303,17 +303,31 @@ export class SiteSearch {
     return unique.map((term, index) => {
       const roots = [term, ...stripForms(term)]
       const blocks = new Set([this._blockOf(encoder.encode(term))])
-      for (const r of roots) blocks.add(this._blockOf(encoder.encode(r + ROOT)))
+      for (const r of roots) {
+        blocks.add(this._blockOf(encoder.encode(r + ROOT)))
+        blocks.add(this._blockOf(encoder.encode(r)))
+      }
       // Completions for the word being typed: the last one.
       const prefix = index === unique.length - 1
-      if (prefix) for (const b of this._blocksOfPrefix(term, o.blocks)) blocks.add(b)
+      // Completions of one or two letters are too many: one block of them.
+      if (prefix) for (const b of this._blocksOfPrefix(term, term.length < 3 ? 1 : o.blocks)) blocks.add(b)
       return { term, roots, prefix, fuzzy: false, blocks: [...blocks].sort((a, b) => a - b) }
     })
   }
 
-  /** Blocks of the words close to `term` (typos keep its first two letters). */
+  /**
+   * Blocks of the words one or two typos from `term`: they keep its first two
+   * letters, and mostly sort near it (a typo after the third letter does not
+   * move a word far), else near the start of its first three letters.
+   */
   _fuzzyBlocks (term) {
-    return this._blocksOfPrefix(firstChars(term, 2), this._options.blocks)
+    const range = this._blocksOfPrefix(firstChars(term, 2), Infinity)
+    const first = range[0]
+    const last = range[range.length - 1]
+    const at = this._blockOf(encoder.encode(term))
+    const out = new Set(this._blocksOfPrefix(firstChars(term, 3), 1))
+    for (let b = Math.max(first, at - 1); b <= Math.min(last, at + 1); b++) out.add(b)
+    return [...out]
   }
 
   /**
@@ -328,8 +342,10 @@ export class SiteSearch {
     // that showing them takes none (for example once typing pauses).
     const o = this._options
     const h = this._header
+    // As many as a results list shows at first (page locations are small).
+    const located = query.trim().length >= 3 ? Math.min(o.limit, 6) : 0
     return this._match(plan, o)
-      .then(({ results }) => Promise.all(results.slice(0, Math.max(o.limit, pages)).map((r, i) =>
+      .then(({ results }) => Promise.all(results.slice(0, Math.max(located, pages)).map((r, i) =>
         i < pages ? this._page(r.page) : this._chunk(Math.floor(r.page / h.chunkPages)))))
       .then(() => {}, () => {})
   }
@@ -373,9 +389,11 @@ export class SiteSearch {
     await load(plan.flatMap((w) => w.blocks))
     // Words that are not in the dictionary, even by their root: typos? Their
     // neighbours are read in a second round.
+    // A word being typed is known if it starts some word.
     const known = (w) => w.blocks.some((b) => {
       const block = blockAt.get(b)
-      return block.index.has(w.term) || w.roots.some((r) => block.index.has(r + ROOT))
+      return block.index.has(w.term) || w.roots.some((r) => block.index.has(r + ROOT) || block.index.has(r)) ||
+        (w.prefix && block.keys.some((k) => k.startsWith(w.term) && !k.endsWith(ROOT)))
     })
     const words = plan.map((w) => {
       if (known(w) || charCount(w.term) < o.fuzzy1) return { ...w }
@@ -672,6 +690,9 @@ function candidates (w, blocks, o) {
     for (const r of w.roots) {
       const j = block.index.get(r + ROOT)
       if (j !== undefined) add(r + ROOT, block, j, o.root, true)
+      // The word without its suffixes, when it is a word of the site.
+      const k = r === w.term ? undefined : block.index.get(r)
+      if (k !== undefined) add(r, block, k, o.root)
     }
   }
   const termChars = [...w.term]

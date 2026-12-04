@@ -152,12 +152,14 @@ const { results } = await search.search("o'zgaruvchilar")
 const { url, title, excerpt } = await results[0].data()
 ```
 
-Against Pagefind on mohirdox, with mohirdox's own query preparation, in Chrome
-with a throttled mobile connection: the first search of a visit downloads
-48 KB instead of 164 KB and shows results in 1.0 s instead of 1.7 s, and the
-right page is in the first five results for 98–99.8% of known-item queries
-(exact, with other suffixes, typos, no apostrophes, Cyrillic) where Pagefind
-finds 0.8–80.5%. See the [package README](packages/litesearch#site-search-for-large-static-sites)
+Against Pagefind, in Chrome with a throttled mobile connection, the first
+search of a visit downloads 37 KB instead of 164 KB on mohirdox, and 131 KB
+instead of 1.8 MB on Uzbek Wikipedia (250,343 pages, 36× mohirdox), where
+results show in 1.8 s instead of 8.4 s. While typing, both show results in
+one round trip. The right page is in the first five results for 99–100% of
+known-item queries on mohirdox (as written, other suffixes, typos, no
+apostrophes, Cyrillic), where Pagefind finds 0.5–93.7%. See the
+[package README](packages/litesearch#site-search-for-large-static-sites)
 for the setup, VitePress integration and all measurements.
 
 ## Correctness

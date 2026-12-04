@@ -15,9 +15,11 @@
   - The builder reads any static site's HTML: `npx litesearch-site`, a
     VitePress `buildEnd` hook, or natively with
     `cargo install litesearch --features cli`.
-  - On mohirdox, against Pagefind: 3.4× less data and 1.65× faster for the
-    first search, and the right page in the first five results 98–99.8% of
-    the time where Pagefind finds it 0.8–80.5% of the time.
+  - Against Pagefind: the first search of a visit downloads 37 KB instead
+    of 164 KB on mohirdox, 131 KB instead of 1.8 MB on a 36× larger site;
+    the right page is in the first five results for 99–100% of known-item
+    queries on mohirdox, where Pagefind finds 0.5–93.7%.
+- The `litesearch` crate no longer depends on `serde` (it was unused). (#16)
 
 ## 0.1.1 (2026-12-04)
 

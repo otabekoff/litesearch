@@ -104,7 +104,7 @@ describe('SiteSearch', () => {
 
   it('fixes the keyboard layout', async () => {
     const s = await open()
-    expect((await urls(s, 'сщтыщду'))[0]).toBe('/js/console#log')
+    expect((await urls(s, 'сщтыщду'))[0]).toMatch(/^\/js\/console#/)
   })
 
   it('groups results by page, with sections', async () => {

@@ -170,27 +170,60 @@ What it does differently:
   The builder is Rust: natively (`cargo install litesearch --features cli`)
   or as WebAssembly in Node, with the same output.
 
-Measured on mohirdox (1,215 pages, 14,132 sections) against Pagefind with
-mohirdox's own query preparation, in Chrome with a throttled mobile connection
-(150 ms round trips, 2 Mbit/s), 24 typical queries:
+### Measurements
 
-| | Pagefind | LiteSearch site |
-|---|---:|---:|
-| First search on a new visit: data | 164 KB | **48 KB** |
-| First search: time until results show | 1,685 ms | **1,020 ms** |
-| 24 searches in a session: data | 1,136 KB | **581 KB** |
-| Following searches: time until results show | 530 ms | 536 ms |
+Against Pagefind 1.5.2, in Chrome with a throttled mobile connection (150 ms
+round trips, 2 Mbit/s), on three sites: mohirdox (1,215 pages, with
+mohirdox's own Pagefind configuration and query preparation for Pagefind),
+and Uzbek Wikipedia converted to a static site, its first 112,915 articles
+(100 MB of text, about 10× mohirdox) and all 250,343 (371 MB, about 36×).
+Medians of 24 typical queries each; "after typing" means typing the query
+with `preload` on each keystroke, then a 300 ms pause, as a search box does.
 
-Result quality, on 1,569 known-item queries made from section headings (is
-the right page among the first 5?):
+| | mohirdox | Wikipedia 10× | Wikipedia 36× |
+|---|---:|---:|---:|
+| First search of a visit: data, Pagefind | 164 KB | 846 KB | 1,803 KB |
+| First search of a visit: data, **LiteSearch** | **37 KB** | **79 KB** | **131 KB** |
+| First search: until results show, Pagefind | 1.75 s | 4.54 s | 8.40 s |
+| First search: until results show, **LiteSearch** | **1.13 s** | **1.52 s** | **1.76 s** |
+| After typing: until results show, Pagefind | 219 ms | 222 ms | 255 ms |
+| After typing: until results show, **LiteSearch** | 221 ms | 237 ms | 255 ms |
+| 24 searches typed in a session: data, Pagefind | 1,460 KB | 4,563 KB | 9,059 KB |
+| 24 searches typed in a session: data, **LiteSearch** | **581 KB** | **1,755 KB** | **3,137 KB** |
+| Read before any search: Pagefind | 101 KB | 784 KB | 1,723 KB |
+| Read before any search: **LiteSearch** (client + header) | **12 KB** | **41 KB** | **88 KB** |
 
-| Query | Pagefind | LiteSearch site |
-|---|---:|---:|
-| exact heading | 76.0% | **99.8%** |
-| with other suffixes (`-larning`, `-ni`…) | 80.5% | **96.9%** |
-| with a typo | 17.2% | **98.9%** |
-| without apostrophes | 11.3% | **99.0%** |
-| in Cyrillic | 0.8% | **98.0%** |
+The cost of a first search grows slowly with the site (37 → 131 KB from 1× to
+36×), where Pagefind's grows with it (164 KB → 1.8 MB), mostly because its
+metadata file lists every page. Once the user is typing, both show results
+in one round trip.
+
+Result quality: known-item queries made from section headings (is the right
+page among the first five results?), with the heading as written and changed
+the way users type:
+
+| Query | mohirdox: Pagefind | mohirdox: **LiteSearch** | Wikipedia 10×: Pagefind | Wikipedia 10×: **LiteSearch** |
+|---|---:|---:|---:|---:|
+| as written | 93.3% | **99.5%** | 83.0% | **100%** |
+| other suffixes (`-larning`, `-ni`…) | 93.7% | **99.4%** | 82.5% | **100%** |
+| with a typo | 22.1% | **99.7%** | 3.6% | **88.8%** |
+| without apostrophes | 11.8% | **100%** | 13.3% | **100%** |
+| in Cyrillic | 0.5% | **99.0%** | 0% | **98.0%** |
+
+Limits, honestly:
+
+- A query makes more requests than with Pagefind (about 15 against 11 on a
+  first visit), smaller ones. Over HTTP/2, as on CDNs, they share one
+  connection.
+- After typing, results show as fast as with Pagefind, not faster: both need
+  one round trip for the pages' text. `preload(query, { pages: n })` reads it
+  too, which makes them show at once, for more data.
+- Queries made from headings favor section-level search like this one;
+  queries of real users may show smaller differences.
+- 36× is the largest real Uzbek corpus measured; the design does not depend
+  on the size, but sizes beyond were not measured.
+- Building reads every HTML file: on mohirdox, indexing takes 1.2 s; on the
+  Wikipedia sites 14 s and 51 s, plus the time to read the files.
 
 ## Performance
 
