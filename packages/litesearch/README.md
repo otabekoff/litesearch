@@ -100,7 +100,7 @@ LiteSearch too, replace `minisearch` with a package manager override instead:
 
 ```jsonc
 // package.json (npm). With pnpm use "pnpm": { "overrides": … }, with Yarn "resolutions".
-{ "overrides": { "minisearch": "npm:@mohirlab/litesearch@^0.1.0" } }
+{ "overrides": { "minisearch": "npm:@mohirlab/litesearch@^0.2.0" } }
 ```
 
 ## Site search for large static sites
