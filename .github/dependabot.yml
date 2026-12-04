@@ -8,7 +8,15 @@ updates:
     directory: /packages/litesearch
     schedule:
       interval: weekly
+    ignore:
+      # fast-check 4 removed fc.unicodeString, used by MiniSearch's own
+      # SearchableMap test suite, which runs verbatim.
+      - dependency-name: fast-check
+        update-types: ['version-update:semver-major']
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      # Pinned on purpose: the CI job testing the minimum supported Rust version.
+      - dependency-name: dtolnay/rust-toolchain
