@@ -54,13 +54,17 @@ npm run bench               # compare with MiniSearch
 
 ## Releasing
 
+Releases are published from GitHub Actions with trusted publishing (OIDC): no
+tokens are stored anywhere. The repository `otabekoff/litesearch` and the
+workflow `release.yml` are registered as trusted publisher of the npm package
+and of the crate.
+
 1. Update the version in `Cargo.toml` (workspace) and
    `packages/litesearch/package.json`, and add a `CHANGELOG.md` entry.
 2. Merge to `main`, then tag: `git tag v0.2.0 && git push origin v0.2.0`.
 3. The `Release` workflow tests everything, publishes the npm package (with
-   provenance) and the crate, and creates the GitHub release. It needs the
-   repository secrets `NPM_TOKEN` (an npm automation token) and
-   `CARGO_REGISTRY_TOKEN`.
+   provenance) and the crate, and creates the GitHub release. Versions already
+   published are skipped, so after a partial failure, re-run the workflow.
 
 By contributing, you agree that your contributions are licensed under the MIT
 license.
