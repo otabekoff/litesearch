@@ -51,7 +51,7 @@ jobs:
         env:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
-          if npm view "litesearch@$VERSION" version > /dev/null 2>&1; then npm=true; else npm=false; fi
+          if npm view "@mohirlab/litesearch@$VERSION" version > /dev/null 2>&1; then npm=true; else npm=false; fi
           status=$(curl -s -o /dev/null -w '%{http_code}' -A 'litesearch-release (github.com/otabekoff/litesearch)' \
             "https://crates.io/api/v1/crates/litesearch/$VERSION")
           if [ "$status" = 200 ]; then crate=true; else crate=false; fi
@@ -95,5 +95,5 @@ jobs:
             exit 0
           fi
           npm pack
-          gh release create "$GITHUB_REF_NAME" litesearch-*.tgz --title "$GITHUB_REF_NAME" \
+          gh release create "$GITHUB_REF_NAME" mohirlab-litesearch-*.tgz --title "$GITHUB_REF_NAME" \
             --notes "See [CHANGELOG.md](https://github.com/${{ github.repository }}/blob/main/CHANGELOG.md)."
