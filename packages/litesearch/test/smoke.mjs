@@ -2,8 +2,8 @@
 // full test suite (Vitest) does not run on: node test/smoke.mjs
 import { createRequire } from 'node:module'
 import assert from 'node:assert/strict'
-import LiteSearch from 'litesearch'
-import SearchableMap from 'litesearch/SearchableMap'
+import LiteSearch from '@mohirlab/litesearch'
+import SearchableMap from '@mohirlab/litesearch/SearchableMap'
 
 const require = createRequire(import.meta.url)
 const documents = [
@@ -12,7 +12,7 @@ const documents = [
   { id: 3, title: 'Zen and the Art of Archery', text: 'At first sight it must seem...' }
 ]
 
-for (const [name, Engine] of [['import', LiteSearch], ['require', require('litesearch')]]) {
+for (const [name, Engine] of [['import', LiteSearch], ['require', require('@mohirlab/litesearch')]]) {
   const ls = new Engine({ fields: ['title', 'text'], storeFields: ['title'] })
   ls.addAll(documents)
   assert.deepEqual(ls.search('zen art').map((r) => r.id), [3, 2], name)
@@ -24,5 +24,5 @@ for (const [name, Engine] of [['import', LiteSearch], ['require', require('lites
   assert.throws(() => ls.add({ text: 'no id' }), /MiniSearch: document does not have ID field "id"/)
 }
 assert.equal(new SearchableMap().set('a😀', 1).get('a😀'), 1)
-assert.equal(require('litesearch/SearchableMap').from([['x', 2]]).get('x'), 2)
+assert.equal(require('@mohirlab/litesearch/SearchableMap').from([['x', 2]]).get('x'), 2)
 console.log(`litesearch smoke test passed on Node ${process.versions.node}`)

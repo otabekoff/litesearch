@@ -12,8 +12,8 @@ const header = '// Type declarations for LiteSearch, adapted from MiniSearch (MI
 const rename = (s) => s
   .replace(/MiniSearch/g, 'LiteSearch')
   .replace(/miniSearch/g, 'liteSearch')
-  .replace(/'minisearch'/g, "'litesearch'")
-  .replace(/minisearch\//g, 'litesearch/')
+  .replace(/'minisearch'/g, "'@mohirlab/litesearch'")
+  .replace(/minisearch\//g, '@mohirlab/litesearch/')
 
 /** Removes a class's private/protected members (and their doc comments). */
 const stripInternals = (source) => {

@@ -57,7 +57,7 @@ type FuzzyResults<T> = Map<string, FuzzyResult<T>>;
  *
  * Since this class can be of general utility beyond _LiteSearch_, it is
  * exported by the `minisearch` package and can be imported (or required) as
- * `litesearch/SearchableMap`.
+ * `@mohirlab/litesearch/SearchableMap`.
  *
  * @typeParam T  The type of the values stored in the map.
  */

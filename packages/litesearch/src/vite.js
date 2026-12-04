@@ -5,7 +5,7 @@
 // build time; LiteSearch loads that index, as the formats are the same.
 //
 //   // .vitepress/config.js
-//   import liteSearch from 'litesearch/vite'
+//   import liteSearch from '@mohirlab/litesearch/vite'
 //   export default defineConfig({ vite: { plugins: [liteSearch()] } })
 
 /**
@@ -19,8 +19,8 @@ export default function liteSearch () {
       return {
         resolve: {
           alias: [
-            { find: /^minisearch$/, replacement: 'litesearch' },
-            { find: /^minisearch\/SearchableMap$/, replacement: 'litesearch/SearchableMap' }
+            { find: /^minisearch$/, replacement: '@mohirlab/litesearch' },
+            { find: /^minisearch\/SearchableMap$/, replacement: '@mohirlab/litesearch/SearchableMap' }
           ]
         }
       }
