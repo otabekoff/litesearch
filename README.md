@@ -115,7 +115,7 @@ MiniSearch everywhere, so build-time indexing runs on LiteSearch too.
 ```jsonc
 // package.json (npm). With pnpm use "pnpm": { "overrides": … }, with Yarn "resolutions".
 {
-  "overrides": { "minisearch": "npm:@mohirlab/litesearch@^0.1.0" }
+  "overrides": { "minisearch": "npm:@mohirlab/litesearch@^0.2.0" }
 }
 ```
 

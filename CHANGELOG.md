@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 (2026-12-05)
 
 - **Site search for large static sites** (`@mohirlab/litesearch/site`, and
   the Rust crate's `site` feature). A replacement for Pagefind, where the cost
