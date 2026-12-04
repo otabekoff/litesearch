@@ -16,7 +16,7 @@ const DEFAULTS = {
   /** Results wanted: more are found if the best postings are not enough. */
   limit: 10,
   /** Weight of words with the same root (`massivlar` for `massiv`). */
-  root: 0.65,
+  root: 0.85,
   /** Weight of completions, times the share of the word typed. */
   prefix: 0.8,
   /** Weights of words at edit distance 1 and 2. */
@@ -320,9 +320,18 @@ export class SiteSearch {
    * Loads what a search for `query` needs from the dictionary, for example
    * while the user is typing.
    */
-  preload (query) {
-    const blocks = [...new Set(this._plan(String(query)).flatMap((w) => w.blocks))]
-    this._loadBlocks(blocks).catch(() => {})
+  preload (query, { pages = 0 } = {}) {
+    const plan = this._plan(String(query))
+    if (plan.length === 0) return Promise.resolve()
+    // The dictionary blocks, then where the best pages are: showing them
+    // then takes one request. With `pages`, the first pages are read too, so
+    // that showing them takes none (for example once typing pauses).
+    const o = this._options
+    const h = this._header
+    return this._match(plan, o)
+      .then(({ results }) => Promise.all(results.slice(0, Math.max(o.limit, pages)).map((r, i) =>
+        i < pages ? this._page(r.page) : this._chunk(Math.floor(r.page / h.chunkPages)))))
+      .then(() => {}, () => {})
   }
 
   /**

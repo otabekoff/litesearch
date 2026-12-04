@@ -134,6 +134,17 @@ describe('SiteSearch', () => {
     expect((await s.search('qwxzqwxz')).results).toEqual([])
   })
 
+  it('preloads, so that searching reads nothing more', async () => {
+    const reads = []
+    const s = await SiteSearch.open(async (o, l) => { reads.push(l); return pack.subarray(o, o + l) })
+    await s.preload('massivlarning', { pages: 3 })
+    reads.length = 0
+    const { results } = await s.search('massivlarning')
+    await Promise.all(results.slice(0, 3).map((r) => r.data()))
+    expect(reads).toEqual([])
+    await s.preload('')
+  })
+
   it('reads only the ranges it needs', async () => {
     const reads = []
     const s = await SiteSearch.open(async (o, l) => { reads.push(l); return pack.subarray(o, o + l) })

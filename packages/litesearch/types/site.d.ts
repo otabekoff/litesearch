@@ -6,7 +6,7 @@ export type PackReader = (offset: number, length: number) => Promise<Uint8Array>
 export interface SiteSearchOptions {
   /** Results wanted: more postings are read when the best ones are not enough. Default 10. */
   limit?: number
-  /** Weight of words with the same root (`massivlar` for `massiv`). Default 0.65. */
+  /** Weight of words with the same root (`massivlar` for `massiv`). Default 0.85. */
   root?: number
   /** Weight of completions, times the share of the word typed. Default 0.8. */
   prefix?: number
@@ -88,7 +88,7 @@ export declare class SiteSearch {
   /** Searches. */
   search(query: string, options?: SiteSearchOptions): Promise<SiteSearchResponse>
   /** Loads what a search for `query` needs, for example while the user is typing. */
-  preload(query: string): void
+  preload(query: string, options?: { pages?: number }): Promise<void>
 }
 
 /** A reader of a URL with range requests (the whole file if ranges are not supported). */

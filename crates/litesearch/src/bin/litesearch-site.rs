@@ -79,8 +79,11 @@ fn run() -> Result<(), String> {
     files.sort();
     let mut builder = Builder::new(options);
     let (mut indexed, mut skipped) = (0, 0);
+    let mut reading = std::time::Duration::ZERO;
     for (relative, path) in &files {
+        let t = Instant::now();
         let html = std::fs::read(path).map_err(|e| format!("{}: {e}", path.display()))?;
+        reading += t.elapsed();
         let html = String::from_utf8_lossy(&html);
         if builder.add_html(&page_url(relative, &base, clean), &html) {
             indexed += 1;
@@ -99,7 +102,7 @@ fn run() -> Result<(), String> {
         stats.sections, stats.terms, stats.roots
     );
     println!(
-        "  {}: {} (header {}, dictionary {} in {} blocks, tails {}, page index {}, pages {}) in {:.2} s",
+        "  {}: {} (header {}, dictionary {} in {} blocks, tails {}, page index {}, pages {}) in {:.2} s ({:.2} s reading files)",
         output.display(),
         kb(stats.total_bytes),
         kb(stats.header_bytes),
@@ -108,7 +111,8 @@ fn run() -> Result<(), String> {
         kb(stats.tails_bytes),
         kb(stats.index_bytes),
         kb(stats.pages_bytes),
-        start.elapsed().as_secs_f64()
+        start.elapsed().as_secs_f64(),
+        reading.as_secs_f64()
     );
     Ok(())
 }

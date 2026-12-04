@@ -93,7 +93,7 @@ impl Default for BuildOptions {
             max_text: 4 * 1024,
             max_page_text: 24 * 1024,
             weights: [6.0, 1.5, 1.0, 0.5],
-            b: [0.3, 0.3, 0.75, 0.75],
+            b: [0.6, 0.3, 0.75, 0.75],
             k1: 1.2,
             meta: "{}".to_string(),
         }
@@ -220,7 +220,8 @@ impl Builder {
             self.postings[term as usize].push(Posting { section: id, tf });
         }
         self.field_len.push(lens);
-        let mut text = section.text;
+        // Excerpts come from the text; a section of code only shows its code.
+        let mut text = if section.text.is_empty() { section.code } else { section.text };
         let max = self.options.max_text.min(*budget);
         if text.len() > max {
             let mut cut = max;
