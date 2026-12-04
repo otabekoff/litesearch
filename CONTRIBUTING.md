@@ -59,8 +59,10 @@ tokens are stored anywhere. The repository `otabekoff/litesearch` and the
 workflow `release.yml` are registered as trusted publisher of the npm package
 and of the crate.
 
-1. Update the version in `Cargo.toml` (workspace) and
-   `packages/litesearch/package.json`, and add a `CHANGELOG.md` entry.
+1. Update the version in `Cargo.toml` (workspace, then `cargo update -w`) and
+   `packages/litesearch/package.json` (`npm version X.Y.Z --no-git-tag-version`),
+   and add a `## X.Y.Z (date)` section to `CHANGELOG.md`: it becomes the
+   release notes, and the workflow stops if it is missing.
 2. Merge to `main`, then tag: `git tag v0.2.0 && git push origin v0.2.0`.
 3. The `Release` workflow tests everything, publishes the npm package (with
    provenance) and the crate, and creates the GitHub release. Versions already

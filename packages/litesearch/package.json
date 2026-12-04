@@ -1,6 +1,6 @@
 {
   "name": "@mohirlab/litesearch",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Blazingly fast full-text search engine for browser and Node: MiniSearch's API, powered by Rust and WebAssembly",
   "author": "Otabek Sadiridinov (https://github.com/otabekoff)",
   "homepage": "https://github.com/otabekoff/litesearch#readme",

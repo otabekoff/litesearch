@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.1 (2026-12-04)
 
 - **Fixed:** TypeScript types for CommonJS (`require`) users. CommonJS
   TypeScript files (`.cts`, or `module: node16`/`nodenext` CommonJS projects)
