@@ -8,7 +8,7 @@
     "preview": "vitepress preview docs"
   },
   "devDependencies": {
-    "litesearch": "file:../../packages/litesearch",
+    "@mohirlab/litesearch": "file:../../packages/litesearch",
     "vitepress": "^1.6.4"
   }
 }

@@ -1,4 +1,4 @@
-//! WebAssembly bindings for LiteSearch, used by the `litesearch` npm package.
+//! WebAssembly bindings for LiteSearch, used by the `@mohirlab/litesearch` npm package.
 //!
 //! The JavaScript side keeps what is inherently JavaScript (document IDs,
 //! stored fields, user callbacks) and talks to the engine through a shared
