@@ -20,9 +20,9 @@ jobs:
           targets: wasm32-unknown-unknown
       - uses: Swatinem/rust-cache@v2
       - run: cargo fmt --all -- --check
-      - run: cargo clippy --workspace --all-targets -- -D warnings
+      - run: cargo clippy --workspace --all-targets --all-features -- -D warnings
       - run: cargo clippy -p litesearch-wasm --target wasm32-unknown-unknown --release -- -D warnings
-      - run: cargo test --workspace
+      - run: cargo test --workspace --all-features
 
   msrv:
     name: Rust 1.87 (minimum supported)
@@ -30,7 +30,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@1.87
-      - run: cargo test -p litesearch
+      - run: cargo test -p litesearch --all-features
 
   npm:
     name: npm package (Node ${{ matrix.node }})

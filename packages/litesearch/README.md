@@ -103,6 +103,128 @@ LiteSearch too, replace `minisearch` with a package manager override instead:
 { "overrides": { "minisearch": "npm:@mohirlab/litesearch@^0.1.0" } }
 ```
 
+## Site search for large static sites
+
+The MiniSearch API loads the whole index into the browser, so it suits small
+and medium sites. For large sites, `@mohirlab/litesearch/site` reads only the
+part of the index each query needs, so a query costs about the same whatever
+the size of the site. It is a replacement for Pagefind, and was built for
+[mohirdox](https://github.com/otabekoff/mohirdox) (Uzbek programming lessons)
+and sites like it.
+
+**1. Build the search pack** after the site is built: it reads the HTML pages
+(any static site generator) and writes one file, `litesearch/index.pack`.
+
+```sh
+npx litesearch-site --site dist --clean-urls
+# VitePress: npx litesearch-site --site docs/.vitepress/dist --preset vitepress --clean-urls
+```
+
+or in VitePress, as a `buildEnd` hook:
+
+```js
+// .vitepress/config.js
+import { liteSearchBuildEnd, liteSearchDev } from '@mohirlab/litesearch/site/vitepress'
+
+export default defineConfig({
+  buildEnd: liteSearchBuildEnd(),
+  vite: { plugins: [liteSearchDev()] } // search in `vitepress dev`, with the last built pack
+})
+```
+
+**2. Search** from the browser:
+
+```js
+import { SiteSearch } from '@mohirlab/litesearch/site'
+
+const search = await SiteSearch.open('/litesearch/index.pack')
+search.preload(partialQuery) // while typing: loads what the query will need
+
+const { results } = await search.search("o'zgaruvchilar")
+for (const result of results.slice(0, 6)) {
+  const { url, pageTitle, title, excerpt, sections } = await result.data()
+  // excerpt is HTML: the matching words are in <mark>
+}
+```
+
+What it does differently:
+
+- **One file, read with HTTP range requests.** The server needs nothing more
+  than static hosting with range support (Vercel, Netlify, GitHub Pages,
+  Cloudflare Pages, nginx…; without it, the file is read whole once).
+  There are no thousands of small files to deploy.
+- **The best results of every word come first.** Scores are computed when the
+  pack is built, and each word's best sections are stored with the word, so a
+  query reads a few kilobytes per word, not a list that grows with the site.
+- **Typo tolerance** (Damerau-Levenshtein, one typo from 4 letters, two from
+  8), **completions** of the word being typed, and **word roots**:
+  `massivlarning` finds `massiv`, `massivlar`, `massivni`…
+- **Uzbek:** `o'zgaruvchi`, `o‘zgaruvchi`, `oʻzgaruvchi` and `ozgaruvchi` are
+  the same word; Cyrillic finds Latin (`ўзгарувчи`); a query typed with a
+  Russian keyboard layout is understood (`сщтыщду` → `console`).
+- **Code:** `addEventListener` is found by `event listener`; `c++` and `c#`
+  are words; code blocks are indexed in their own field.
+- **Results by section:** headings are anchors, results link to the section,
+  with the page's other matching sections and excerpts with highlighting.
+- **Small:** the client is 7 KB (minified and gzipped), with no WebAssembly.
+  The builder is Rust: natively (`cargo install litesearch --features cli`)
+  or as WebAssembly in Node, with the same output.
+
+### Measurements
+
+Against Pagefind 1.5.2, in Chrome with a throttled mobile connection (150 ms
+round trips, 2 Mbit/s), on three sites: mohirdox (1,215 pages, with
+mohirdox's own Pagefind configuration and query preparation for Pagefind),
+and Uzbek Wikipedia converted to a static site, its first 112,915 articles
+(100 MB of text, about 10× mohirdox) and all 250,343 (371 MB, about 36×).
+Medians of 24 typical queries each; "after typing" means typing the query
+with `preload` on each keystroke, then a 300 ms pause, as a search box does.
+
+| | mohirdox | Wikipedia 10× | Wikipedia 36× |
+|---|---:|---:|---:|
+| First search of a visit: data, Pagefind | 164 KB | 846 KB | 1,803 KB |
+| First search of a visit: data, **LiteSearch** | **37 KB** | **79 KB** | **131 KB** |
+| First search: until results show, Pagefind | 1.75 s | 4.54 s | 8.40 s |
+| First search: until results show, **LiteSearch** | **1.13 s** | **1.52 s** | **1.76 s** |
+| After typing: until results show, Pagefind | 219 ms | 222 ms | 255 ms |
+| After typing: until results show, **LiteSearch** | 221 ms | 237 ms | 255 ms |
+| 24 searches typed in a session: data, Pagefind | 1,460 KB | 4,563 KB | 9,059 KB |
+| 24 searches typed in a session: data, **LiteSearch** | **581 KB** | **1,755 KB** | **3,137 KB** |
+| Read before any search: Pagefind | 101 KB | 784 KB | 1,723 KB |
+| Read before any search: **LiteSearch** (client + header) | **12 KB** | **41 KB** | **88 KB** |
+
+The cost of a first search grows slowly with the site (37 → 131 KB from 1× to
+36×), where Pagefind's grows with it (164 KB → 1.8 MB), mostly because its
+metadata file lists every page. Once the user is typing, both show results
+in one round trip.
+
+Result quality: known-item queries made from section headings (is the right
+page among the first five results?), with the heading as written and changed
+the way users type:
+
+| Query | mohirdox: Pagefind | mohirdox: **LiteSearch** | Wikipedia 10×: Pagefind | Wikipedia 10×: **LiteSearch** |
+|---|---:|---:|---:|---:|
+| as written | 93.3% | **99.5%** | 83.0% | **100%** |
+| other suffixes (`-larning`, `-ni`…) | 93.7% | **99.4%** | 82.5% | **100%** |
+| with a typo | 22.1% | **99.7%** | 3.6% | **88.8%** |
+| without apostrophes | 11.8% | **100%** | 13.3% | **100%** |
+| in Cyrillic | 0.5% | **99.0%** | 0% | **98.0%** |
+
+Limits, honestly:
+
+- A query makes more requests than with Pagefind (about 15 against 11 on a
+  first visit), smaller ones. Over HTTP/2, as on CDNs, they share one
+  connection.
+- After typing, results show as fast as with Pagefind, not faster: both need
+  one round trip for the pages' text. `preload(query, { pages: n })` reads it
+  too, which makes them show at once, for more data.
+- Queries made from headings favor section-level search like this one;
+  queries of real users may show smaller differences.
+- 36× is the largest real Uzbek corpus measured; the design does not depend
+  on the size, but sizes beyond were not measured.
+- Building reads every HTML file: on mohirdox, indexing takes 1.2 s; on the
+  Wikipedia sites 14 s and 51 s, plus the time to read the files.
+
 ## Performance
 
 These are operations per second on MiniSearch's benchmark corpus (14,097

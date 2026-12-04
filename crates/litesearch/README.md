@@ -49,6 +49,18 @@ works with dense numeric document IDs and resolved
 plans, including per-term fuzziness, prefix and boosts, and document boosting
 through a callback.
 
+## Site search
+
+With the `site` feature, [`site`](https://docs.rs/litesearch/latest/litesearch/site/index.html)
+builds search packs for static sites, read by the `@mohirlab/litesearch/site`
+JavaScript client with HTTP range requests. The `cli` feature adds the
+`litesearch-site` command:
+
+```sh
+cargo install litesearch --features cli
+litesearch-site --site dist --preset vitepress --clean-urls
+```
+
 ## License
 
 MIT. Based on MiniSearch by Luca Ongaro (MIT).

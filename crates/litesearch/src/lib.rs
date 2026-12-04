@@ -39,6 +39,8 @@ mod json;
 pub mod query;
 pub mod radix;
 mod serial;
+#[cfg(feature = "site")]
+pub mod site;
 pub mod terms;
 pub mod tokenize;
 mod unicode_tables;

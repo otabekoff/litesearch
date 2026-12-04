@@ -1,5 +1,26 @@
 # Changelog
 
+## Unreleased
+
+- **Site search for large static sites** (`@mohirlab/litesearch/site`, and
+  the Rust crate's `site` feature). A replacement for Pagefind, where the cost
+  of a query does not grow with the size of the site:
+  - One pack file read with HTTP range requests. The best results of each
+    word are stored with the word, scores are computed at build time.
+  - Typo tolerance, completions, Uzbek word roots, apostrophe variants and
+    omitted apostrophes, Cyrillic, keyboard layout correction, camelCase
+    words, `c++`/`c#`, code blocks in their own field.
+  - Results by section, grouped by page, with excerpts and highlighting.
+  - A 7 KB client (gzipped), no WebAssembly in the browser.
+  - The builder reads any static site's HTML: `npx litesearch-site`, a
+    VitePress `buildEnd` hook, or natively with
+    `cargo install litesearch --features cli`.
+  - Against Pagefind: the first search of a visit downloads 37 KB instead
+    of 164 KB on mohirdox, 131 KB instead of 1.8 MB on a 36× larger site;
+    the right page is in the first five results for 99–100% of known-item
+    queries on mohirdox, where Pagefind finds 0.5–93.7%.
+- The `litesearch` crate no longer depends on `serde` (it was unused). (#16)
+
 ## 0.1.1 (2026-12-04)
 
 - **Fixed:** TypeScript types for CommonJS (`require`) users. CommonJS

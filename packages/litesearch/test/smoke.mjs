@@ -28,4 +28,20 @@ assert.equal(required.default, required)
 assert.equal(required.LiteSearch, required)
 assert.equal(new SearchableMap().set('a😀', 1).get('a😀'), 1)
 assert.equal(require('@mohirlab/litesearch/SearchableMap').from([['x', 2]]).get('x'), 2)
+// Site search: build a pack in memory, search it.
+const { buildPack } = await import('@mohirlab/litesearch/site/build')
+const { SiteSearch } = await import('@mohirlab/litesearch/site')
+const pack = buildPack([
+  { url: '/a', html: "<body><h1 id=a>O'zgaruvchilar</h1><p>Massivlarning metodlari va addEventListener</p></body>" },
+  { url: '/b', html: '<body><h1 id=b>Boshqa sahifa</h1><p>Hech narsa</p></body>' }
+])
+const site = await SiteSearch.open(pack)
+for (const q of ['ozgaruvchi', 'Ўзгарувчи', 'massiv', 'event listener']) {
+  const { results } = await site.search(q)
+  assert.equal((await results[0].data()).url, '/a#a', q)
+}
+const cjsSite = require('@mohirlab/litesearch/site')
+assert.equal(typeof cjsSite.SiteSearch.open, 'function')
+const cjsResults = (await (await cjsSite.SiteSearch.open(pack)).search('massiv')).results
+assert.equal((await cjsResults[0].data()).url, '/a#a')
 console.log(`litesearch smoke test passed on Node ${process.versions.node}`)
