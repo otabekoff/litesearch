@@ -23,6 +23,9 @@ for (const [name, Engine] of [['import', LiteSearch], ['require', require('@mohi
   assert.deepEqual(loaded.search('motorcycle')[0].title, documents[1].title, name)
   assert.throws(() => ls.add({ text: 'no id' }), /MiniSearch: document does not have ID field "id"/)
 }
+const required = require('@mohirlab/litesearch')
+assert.equal(required.default, required)
+assert.equal(required.LiteSearch, required)
 assert.equal(new SearchableMap().set('a😀', 1).get('a😀'), 1)
 assert.equal(require('@mohirlab/litesearch/SearchableMap').from([['x', 2]]).get('x'), 2)
 console.log(`litesearch smoke test passed on Node ${process.versions.node}`)

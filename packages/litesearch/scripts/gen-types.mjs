@@ -70,7 +70,45 @@ index = index.replace('    constructor(options: Options<T>);', `    constructor(
 index = index.replace(/export \{([^}]*)LiteSearch as default \};/, 'export {$1LiteSearch as default, LiteSearch };')
 writeFileSync(new URL('../types/index.d.ts', import.meta.url), header + index.trimStart())
 
+/**
+ * CommonJS declarations (.d.cts) for `require()` users: the same body, with
+ * the ES `export { … }` replaced by `export =` of the class, whose namespace
+ * carries the exported types. TypeScript reads the .d.ts files as ES modules
+ * (the package is "type": "module"), so CommonJS users need these.
+ */
+const toCommonJs = (source, className, { named = false } = {}) => {
+  const exportLine = source.match(/\nexport \{([^}]*)\};\n?$/)
+  if (!exportLine) throw new Error(`no export list in the ${className} declarations`)
+  const body = source.slice(0, exportLine.index)
+  const types = exportLine[1].split(',').map((s) => s.trim()).filter((s) => s.startsWith('type '))
+    .map((s) => s.slice(5))
+  // Aliases outside the namespace, so that names inside it don't shadow them.
+  const aliases = []
+  const members = []
+  for (const name of types) {
+    const params = body.match(new RegExp(`\\ntype ${name}(<[^>]*>)? =`))?.[1] ?? ''
+    const args = params.replace(/\s*=\s*[^,>]+/g, '')
+    aliases.push(`type _${name}${params} = ${name}${args};`)
+    members.push(`    type ${name}${params} = _${name}${args};`)
+  }
+  if (named) {
+    // require(…).LiteSearch, like the ES module's named export.
+    aliases.push(`declare const _${className}: typeof ${className};`)
+    members.unshift(`    const ${className}: typeof _${className};`)
+  }
+  const namespace = members.length
+    ? `\n${aliases.join('\n')}\ndeclare namespace ${className} {\n${members.join('\n')}\n}\n`
+    : '\n'
+  return `${body}\n${namespace}export = ${className};\n`
+}
+
+const cjsHeader = header.replace('// @generated', '// CommonJS version, for require().\n// @generated')
+writeFileSync(new URL('../types/index.d.cts', import.meta.url), cjsHeader + toCommonJs(index.trimStart(), 'LiteSearch', { named: true }))
+
 let map = readFileSync(join(dist, 'SearchableMap.d.ts'), 'utf8')
 map = stripInternals(rename(map))
 writeFileSync(new URL('../types/SearchableMap.d.ts', import.meta.url), header + map.trimStart())
+writeFileSync(new URL('../types/SearchableMap.d.cts', import.meta.url),
+  cjsHeader + toCommonJs(map.trimStart().replace(/\nexport \{ SearchableMap as default \};\n?$/, '\nexport {};\n'),
+    'SearchableMap'))
 console.log('types written')

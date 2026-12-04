@@ -13,15 +13,25 @@
   "types": "./types/index.d.ts",
   "exports": {
     ".": {
-      "types": "./types/index.d.ts",
-      "import": "./src/index.js",
-      "require": "./dist/litesearch.cjs",
+      "import": {
+        "types": "./types/index.d.ts",
+        "default": "./src/index.js"
+      },
+      "require": {
+        "types": "./types/index.d.cts",
+        "default": "./dist/litesearch.cjs"
+      },
       "default": "./src/index.js"
     },
     "./SearchableMap": {
-      "types": "./types/SearchableMap.d.ts",
-      "import": "./src/SearchableMap.js",
-      "require": "./dist/SearchableMap.cjs",
+      "import": {
+        "types": "./types/SearchableMap.d.ts",
+        "default": "./src/SearchableMap.js"
+      },
+      "require": {
+        "types": "./types/SearchableMap.d.cts",
+        "default": "./dist/SearchableMap.cjs"
+      },
       "default": "./src/SearchableMap.js"
     },
     "./vite": {

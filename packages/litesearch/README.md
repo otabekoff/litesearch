@@ -137,6 +137,9 @@ eagerly. VitePress loads search only when it is first opened.
 - Node 18+, and every browser with WebAssembly (all current ones). The package
   works with bundlers without configuration, and can be used from `import` or
   `require`.
+- **TypeScript** declarations are included, for both: `import LiteSearch from
+  '@mohirlab/litesearch'`, or `import LiteSearch = require('@mohirlab/litesearch')`
+  in CommonJS, where types are under the class (`LiteSearch.SearchResult`).
 - **Results** are identical to MiniSearch's, including tie-breaking, the order
   of matched terms, and Unicode handling: emoji and even malformed strings
   (lone surrogates) behave exactly as in MiniSearch. `JSON.stringify(index)`

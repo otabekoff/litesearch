@@ -75,7 +75,7 @@ await esbuild.build({
   logLevel: 'warning'
 })
 writeFileSync(join(pkg, 'dist/litesearch.cjs'),
-  "'use strict'\nconst { LiteSearch } = require('./core.cjs')\nmodule.exports = LiteSearch\nmodule.exports.default = LiteSearch\n")
+  "'use strict'\nconst { LiteSearch } = require('./core.cjs')\nmodule.exports = LiteSearch\nmodule.exports.default = LiteSearch\nmodule.exports.LiteSearch = LiteSearch\n")
 writeFileSync(join(pkg, 'dist/SearchableMap.cjs'),
   "'use strict'\nconst { SearchableMap } = require('./core.cjs')\nmodule.exports = SearchableMap\nmodule.exports.default = SearchableMap\n")
 
