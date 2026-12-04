@@ -1,0 +1,87 @@
+{
+  "name": "litesearch",
+  "version": "0.1.0",
+  "description": "Blazingly fast full-text search engine for browser and Node: MiniSearch's API, powered by Rust and WebAssembly",
+  "author": "Otabek Sadiridinov (https://github.com/otabekoff)",
+  "homepage": "https://github.com/otabekoff/litesearch#readme",
+  "bugs": {
+    "url": "https://github.com/otabekoff/litesearch/issues"
+  },
+  "type": "module",
+  "main": "./dist/litesearch.cjs",
+  "module": "./src/index.js",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./src/index.js",
+      "require": "./dist/litesearch.cjs",
+      "default": "./src/index.js"
+    },
+    "./SearchableMap": {
+      "types": "./types/SearchableMap.d.ts",
+      "import": "./src/SearchableMap.js",
+      "require": "./dist/SearchableMap.cjs",
+      "default": "./src/SearchableMap.js"
+    },
+    "./vite": {
+      "types": "./types/vite.d.ts",
+      "default": "./src/vite.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "wasm/litesearch_wasm.js",
+    "wasm/litesearch_wasm_bytes.js",
+    "dist",
+    "types"
+  ],
+  "sideEffects": false,
+  "keywords": [
+    "search",
+    "full text",
+    "fuzzy",
+    "prefix",
+    "auto suggest",
+    "auto complete",
+    "index",
+    "minisearch",
+    "wasm",
+    "rust",
+    "vitepress",
+    "webassembly",
+    "bm25"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/otabekoff/litesearch.git",
+    "directory": "packages/litesearch"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "vitest run && tsc -p test/types",
+    "bench": "node bench/index.js",
+    "bench:memory": "node --expose-gc bench/memory.js",
+    "gen:types": "node scripts/gen-types.mjs",
+    "gen:fixtures": "node scripts/gen-rust-fixture.mjs",
+    "prepublishOnly": "npm run build && npm test",
+    "test:smoke": "node test/smoke.mjs"
+  },
+  "devDependencies": {
+    "binaryen": "^132.0.0",
+    "esbuild": "^0.28.2",
+    "fast-check": "^3.23.2",
+    "minisearch": "^7.2.0",
+    "tinybench": "^6.2.5",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

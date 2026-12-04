@@ -1,0 +1,26 @@
+name: Bug report
+description: Something does not work, or works differently from MiniSearch.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction
+      description: The smallest code that shows the problem (documents, options, query). If MiniSearch behaves differently, include its output too.
+      render: js
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: litesearch version, runtime (Node, browser, Bun…) and version, bundler or framework if any.
+    validations:
+      required: true

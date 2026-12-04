@@ -1,0 +1,21 @@
+[package]
+name = "litesearch"
+description = "Blazingly fast full-text search engine: a Rust port of MiniSearch, with the same results and serialization format"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+keywords = ["search", "full-text", "fuzzy", "prefix", "index"]
+categories = ["text-processing", "data-structures"]
+readme = "README.md"
+homepage = "https://github.com/otabekoff/litesearch"
+documentation = "https://docs.rs/litesearch"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["raw_value"] }
+rustc-hash = "2"
+smallvec = { version = "1", features = ["union", "const_generics"] }
+

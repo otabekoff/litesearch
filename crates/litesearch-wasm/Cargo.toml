@@ -1,0 +1,20 @@
+[package]
+name = "litesearch-wasm"
+description = "WebAssembly bindings for LiteSearch (used by the litesearch npm package)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+litesearch = { path = "../litesearch" }
+wasm-bindgen = "=0.2.108"
+serde_json = "1"
+js-sys = "0.3"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+dlmalloc = "0.2"

@@ -1,0 +1,40 @@
+# Changelog
+
+## 0.1.0 (2026-12-04)
+
+First release: a Rust port of MiniSearch 7.2.0.
+
+- **Rust crate `litesearch`:** the search engine, with a native `LiteSearch`
+  API for JSON documents. It covers:
+  - a radix tree with exact, prefix and fuzzy matching
+  - BM25+ ranking
+  - query combination
+  - auto-suggestions
+  - document removal and vacuuming
+  - MiniSearch-compatible serialization, with a resumable loader
+- **npm package `litesearch`:** MiniSearch's JavaScript API on the Rust engine,
+  compiled to WebAssembly and embedded in the package.
+  - Same results as MiniSearch, down to tie-breaking, term order and UTF-16
+    semantics (emoji and lone surrogates included).
+  - `JSON.stringify(index)` output is byte-identical to MiniSearch's, and
+    errors MiniSearch throws are thrown with its exact messages.
+  - Faster than MiniSearch on every benchmark: indexing about 3.6×, searches
+    1.5–5.5×, loading 2× and saving 1.6× faster.
+  - Uses about 3.5× less memory.
+  - The WebAssembly module is built for size and embedded deflate-compressed:
+    about 102 KB minified and gzipped.
+- **`litesearch/vite`:** a Vite plugin to use LiteSearch in place of
+  MiniSearch, for example in VitePress local search.
+- **LiteSearch-only additions:**
+  - `LiteSearch.init()`, for asynchronous WebAssembly compilation
+  - `free()` / `[Symbol.dispose]`, for immediate memory release
+  - `loadJSONAsync`, which really yields to the event loop while parsing
+- **Robustness:**
+  - Corrupt or hostile serialized indexes, absurd options and misuse produce
+    errors, never a WebAssembly trap.
+  - Fuzzed in Rust and JavaScript.
+- **MiniSearch bugs not reproduced:**
+  - corruption after deleting through `atPrefix` views
+  - a stale `SearchableMap#size`
+  - `RangeError` on large fuzzy distances
+  - edit-distance overflow for queries of 256 characters or more

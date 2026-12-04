@@ -1,0 +1,14 @@
+{
+  "name": "litesearch-vitepress-example",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vitepress dev docs",
+    "build": "vitepress build docs",
+    "preview": "vitepress preview docs"
+  },
+  "devDependencies": {
+    "litesearch": "file:../../packages/litesearch",
+    "vitepress": "^1.6.4"
+  }
+}

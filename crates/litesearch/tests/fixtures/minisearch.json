@@ -1,0 +1,736 @@
+{
+ "documents": [
+  {
+   "id": 1,
+   "title": "Moby Dick",
+   "text": "Call me Ishmael. Some years ago, never mind how long precisely...",
+   "category": "fiction"
+  },
+  {
+   "id": 2,
+   "title": "Zen and the Art of Motorcycle Maintenance",
+   "text": "I can see by my watch, without taking my hand from the left grip of the cycle...",
+   "category": "fiction"
+  },
+  {
+   "id": 3,
+   "title": "Neuromancer",
+   "text": "The sky above the port was the color of television, tuned to a dead channel.",
+   "category": "fiction"
+  },
+  {
+   "id": 4,
+   "title": "Zen and the Art of Archery",
+   "text": "At first sight it must seem intolerably degrading for Zen to be associated with something so mundane as archery.",
+   "category": "non-fiction"
+  },
+  {
+   "id": "five",
+   "title": "L'Étranger",
+   "text": "Aujourd'hui, maman est morte. Ou peut-être hier, je ne sais pas.",
+   "category": "fiction"
+  },
+  {
+   "id": 6,
+   "title": "Summer of 2015",
+   "text": "Summertime, summit, sum: 2015 was a summer of sums.",
+   "category": "blog"
+  }
+ ],
+ "index": "{\"documentCount\":6,\"nextId\":6,\"documentIds\":{\"0\":1,\"1\":2,\"2\":3,\"3\":4,\"4\":\"five\",\"5\":6},\"fieldIds\":{\"title\":0,\"text\":1},\"fieldLength\":{\"0\":[2,12],\"1\":[7,16],\"2\":[1,15],\"3\":[6,20],\"4\":[2,14],\"5\":[3,10]},\"averageFieldLength\":[3.5,14.5],\"storedFields\":{\"0\":{\"title\":\"Moby Dick\",\"category\":\"fiction\"},\"1\":{\"title\":\"Zen and the Art of Motorcycle Maintenance\",\"category\":\"fiction\"},\"2\":{\"title\":\"Neuromancer\",\"category\":\"fiction\"},\"3\":{\"title\":\"Zen and the Art of Archery\",\"category\":\"non-fiction\"},\"4\":{\"title\":\"L'Étranger\",\"category\":\"fiction\"},\"5\":{\"title\":\"Summer of 2015\",\"category\":\"blog\"}},\"dirtCount\":0,\"index\":[[\"2015\",{\"0\":{\"5\":1},\"1\":{\"5\":1}}],[\"je\",{\"1\":{\"4\":1}}],[\"être\",{\"1\":{\"4\":1}}],[\"ou\",{\"1\":{\"4\":1}}],[\"of\",{\"0\":{\"1\":1,\"3\":1,\"5\":1},\"1\":{\"1\":1,\"2\":1,\"5\":1}}],[\"est\",{\"1\":{\"4\":1}}],[\"étranger\",{\"0\":{\"4\":1}}],[\"be\",{\"1\":{\"3\":1}}],[\"by\",{\"1\":{\"1\":1}}],[\"for\",{\"1\":{\"3\":1}}],[\"first\",{\"1\":{\"3\":1}}],[\"from\",{\"1\":{\"1\":1}}],[\"degrading\",{\"1\":{\"3\":1}}],[\"dead\",{\"1\":{\"2\":1}}],[\"dick\",{\"0\":{\"0\":1}}],[\"pas\",{\"1\":{\"4\":1}}],[\"peut\",{\"1\":{\"4\":1}}],[\"port\",{\"1\":{\"2\":1}}],[\"precisely\",{\"1\":{\"0\":1}}],[\"ne\",{\"1\":{\"4\":1}}],[\"neuromancer\",{\"0\":{\"2\":1}}],[\"never\",{\"1\":{\"0\":1}}],[\"channel\",{\"1\":{\"2\":1}}],[\"color\",{\"1\":{\"2\":1}}],[\"cycle\",{\"1\":{\"1\":1}}],[\"can\",{\"1\":{\"1\":1}}],[\"call\",{\"1\":{\"0\":1}}],[\"grip\",{\"1\":{\"1\":1}}],[\"l\",{\"0\":{\"4\":1}}],[\"left\",{\"1\":{\"1\":1}}],[\"long\",{\"1\":{\"0\":1}}],[\"hier\",{\"1\":{\"4\":1}}],[\"hui\",{\"1\":{\"4\":1}}],[\"hand\",{\"1\":{\"1\":1}}],[\"how\",{\"1\":{\"0\":1}}],[\"to\",{\"1\":{\"2\":1,\"3\":1}}],[\"tuned\",{\"1\":{\"2\":1}}],[\"television\",{\"1\":{\"2\":1}}],[\"taking\",{\"1\":{\"1\":1}}],[\"the\",{\"0\":{\"1\":1,\"3\":1},\"1\":{\"1\":2,\"2\":3}}],[\"with\",{\"1\":{\"3\":1}}],[\"without\",{\"1\":{\"1\":1}}],[\"was\",{\"1\":{\"2\":1,\"5\":1}}],[\"watch\",{\"1\":{\"1\":1}}],[\"sums\",{\"1\":{\"5\":1}}],[\"sum\",{\"1\":{\"5\":1}}],[\"summit\",{\"1\":{\"5\":1}}],[\"summertime\",{\"1\":{\"5\":1}}],[\"summer\",{\"0\":{\"5\":1},\"1\":{\"5\":1}}],[\"sais\",{\"1\":{\"4\":1}}],[\"so\",{\"1\":{\"3\":1}}],[\"something\",{\"1\":{\"3\":1}}],[\"some\",{\"1\":{\"0\":1}}],[\"sight\",{\"1\":{\"3\":1}}],[\"sky\",{\"1\":{\"2\":1}}],[\"seem\",{\"1\":{\"3\":1}}],[\"see\",{\"1\":{\"1\":1}}],[\"intolerably\",{\"1\":{\"3\":1}}],[\"it\",{\"1\":{\"3\":1}}],[\"i\",{\"1\":{\"1\":1}}],[\"ishmael\",{\"1\":{\"0\":1}}],[\"aujourd\",{\"1\":{\"4\":1}}],[\"as\",{\"1\":{\"3\":1}}],[\"associated\",{\"1\":{\"3\":1}}],[\"at\",{\"1\":{\"3\":1}}],[\"archery\",{\"0\":{\"3\":1},\"1\":{\"3\":1}}],[\"art\",{\"0\":{\"1\":1,\"3\":1}}],[\"a\",{\"1\":{\"2\":1,\"5\":1}}],[\"above\",{\"1\":{\"2\":1}}],[\"and\",{\"0\":{\"1\":1,\"3\":1}}],[\"ago\",{\"1\":{\"0\":1}}],[\"zen\",{\"0\":{\"1\":1,\"3\":1},\"1\":{\"3\":1}}],[\"years\",{\"1\":{\"0\":1}}],[\"maman\",{\"1\":{\"4\":1}}],[\"maintenance\",{\"0\":{\"1\":1}}],[\"mundane\",{\"1\":{\"3\":1}}],[\"must\",{\"1\":{\"3\":1}}],[\"my\",{\"1\":{\"1\":2}}],[\"morte\",{\"1\":{\"4\":1}}],[\"motorcycle\",{\"0\":{\"1\":1}}],[\"moby\",{\"0\":{\"0\":1}}],[\"mind\",{\"1\":{\"0\":1}}],[\"me\",{\"1\":{\"0\":1}}]],\"serializationVersion\":2}",
+ "searches": [
+  {
+   "query": "zen art motorcycle",
+   "options": {},
+   "results": [
+    {
+     "id": 2,
+     "score": 13.214628963307119,
+     "terms": [
+      "zen",
+      "art",
+      "motorcycle"
+     ],
+     "queryTerms": [
+      "zen",
+      "art",
+      "motorcycle"
+     ],
+     "match": [
+      [
+       "zen",
+       [
+        "title"
+       ]
+      ],
+      [
+       "art",
+       [
+        "title"
+       ]
+      ],
+      [
+       "motorcycle",
+       [
+        "title"
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 4,
+     "score": 9.526769541977538,
+     "terms": [
+      "zen",
+      "art"
+     ],
+     "queryTerms": [
+      "zen",
+      "art"
+     ],
+     "match": [
+      [
+       "zen",
+       [
+        "title",
+        "text"
+       ]
+      ],
+      [
+       "art",
+       [
+        "title"
+       ]
+      ]
+     ]
+    }
+   ],
+   "loadedResults": [
+    {
+     "id": 2,
+     "score": 13.214628963307119,
+     "terms": [
+      "zen",
+      "art",
+      "motorcycle"
+     ],
+     "queryTerms": [
+      "zen",
+      "art",
+      "motorcycle"
+     ],
+     "match": [
+      [
+       "zen",
+       [
+        "title"
+       ]
+      ],
+      [
+       "art",
+       [
+        "title"
+       ]
+      ],
+      [
+       "motorcycle",
+       [
+        "title"
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 4,
+     "score": 9.526769541977538,
+     "terms": [
+      "zen",
+      "art"
+     ],
+     "queryTerms": [
+      "zen",
+      "art"
+     ],
+     "match": [
+      [
+       "zen",
+       [
+        "title",
+        "text"
+       ]
+      ],
+      [
+       "art",
+       [
+        "title"
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "query": "zen",
+   "options": {
+    "prefix": true
+   },
+   "results": [
+    {
+     "id": 4,
+     "score": 3.4395883774701375,
+     "terms": [
+      "zen"
+     ],
+     "queryTerms": [
+      "zen"
+     ],
+     "match": [
+      [
+       "zen",
+       [
+        "title",
+        "text"
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 2,
+     "score": 1.259929023655891,
+     "terms": [
+      "zen"
+     ],
+     "queryTerms": [
+      "zen"
+     ],
+     "match": [
+      [
+       "zen",
+       [
+        "title"
+       ]
+      ]
+     ]
+    }
+   ],
+   "loadedResults": [
+    {
+     "id": 4,
+     "score": 3.4395883774701375,
+     "terms": [
+      "zen"
+     ],
+     "queryTerms": [
+      "zen"
+     ],
+     "match": [
+      [
+       "zen",
+       [
+        "title",
+        "text"
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 2,
+     "score": 1.259929023655891,
+     "terms": [
+      "zen"
+     ],
+     "queryTerms": [
+      "zen"
+     ],
+     "match": [
+      [
+       "zen",
+       [
+        "title"
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "query": "ishmal",
+   "options": {
+    "fuzzy": 0.2
+   },
+   "results": [
+    {
+     "id": 1,
+     "score": 0.9525688252366975,
+     "terms": [
+      "ishmael"
+     ],
+     "queryTerms": [
+      "ishmal"
+     ],
+     "match": [
+      [
+       "ishmael",
+       [
+        "text"
+       ]
+      ]
+     ]
+    }
+   ],
+   "loadedResults": [
+    {
+     "id": 1,
+     "score": 0.9525688252366975,
+     "terms": [
+      "ishmael"
+     ],
+     "queryTerms": [
+      "ishmal"
+     ],
+     "match": [
+      [
+       "ishmael",
+       [
+        "text"
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "query": "art zen",
+   "options": {
+    "combineWith": "AND"
+   },
+   "results": [
+    {
+     "id": 4,
+     "score": 9.526769541977538,
+     "terms": [
+      "art",
+      "zen"
+     ],
+     "queryTerms": [
+      "art",
+      "zen"
+     ],
+     "match": [
+      [
+       "art",
+       [
+        "title"
+       ]
+      ],
+      [
+       "zen",
+       [
+        "title",
+        "text"
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 2,
+     "score": 5.039716094623564,
+     "terms": [
+      "art",
+      "zen"
+     ],
+     "queryTerms": [
+      "art",
+      "zen"
+     ],
+     "match": [
+      [
+       "art",
+       [
+        "title"
+       ]
+      ],
+      [
+       "zen",
+       [
+        "title"
+       ]
+      ]
+     ]
+    }
+   ],
+   "loadedResults": [
+    {
+     "id": 4,
+     "score": 9.526769541977538,
+     "terms": [
+      "art",
+      "zen"
+     ],
+     "queryTerms": [
+      "art",
+      "zen"
+     ],
+     "match": [
+      [
+       "art",
+       [
+        "title"
+       ]
+      ],
+      [
+       "zen",
+       [
+        "title",
+        "text"
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 2,
+     "score": 5.039716094623564,
+     "terms": [
+      "art",
+      "zen"
+     ],
+     "queryTerms": [
+      "art",
+      "zen"
+     ],
+     "match": [
+      [
+       "art",
+       [
+        "title"
+       ]
+      ],
+      [
+       "zen",
+       [
+        "title"
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "query": "zen archery",
+   "options": {
+    "combineWith": "AND_NOT"
+   },
+   "results": [
+    {
+     "id": 2,
+     "score": 1.259929023655891,
+     "terms": [
+      "zen"
+     ],
+     "queryTerms": [
+      "zen"
+     ],
+     "match": [
+      [
+       "zen",
+       [
+        "title"
+       ]
+      ]
+     ]
+    }
+   ],
+   "loadedResults": [
+    {
+     "id": 2,
+     "score": 1.259929023655891,
+     "terms": [
+      "zen"
+     ],
+     "queryTerms": [
+      "zen"
+     ],
+     "match": [
+      [
+       "zen",
+       [
+        "title"
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "query": "sum 2015",
+   "options": {
+    "prefix": true,
+    "boost": {
+     "title": 2
+    }
+   },
+   "results": [
+    {
+     "id": 6,
+     "score": 29.400106925499095,
+     "terms": [
+      "2015",
+      "sum",
+      "sums",
+      "summit",
+      "summertime",
+      "summer"
+     ],
+     "queryTerms": [
+      "sum",
+      "2015"
+     ],
+     "match": [
+      [
+       "2015",
+       [
+        "title",
+        "text"
+       ]
+      ],
+      [
+       "sum",
+       [
+        "text"
+       ]
+      ],
+      [
+       "sums",
+       [
+        "text"
+       ]
+      ],
+      [
+       "summit",
+       [
+        "text"
+       ]
+      ],
+      [
+       "summertime",
+       [
+        "text"
+       ]
+      ],
+      [
+       "summer",
+       [
+        "title",
+        "text"
+       ]
+      ]
+     ]
+    }
+   ],
+   "loadedResults": [
+    {
+     "id": 6,
+     "score": 29.400106925499095,
+     "terms": [
+      "2015",
+      "sum",
+      "summer",
+      "summertime",
+      "summit",
+      "sums"
+     ],
+     "queryTerms": [
+      "sum",
+      "2015"
+     ],
+     "match": [
+      [
+       "2015",
+       [
+        "title",
+        "text"
+       ]
+      ],
+      [
+       "sum",
+       [
+        "text"
+       ]
+      ],
+      [
+       "summer",
+       [
+        "title",
+        "text"
+       ]
+      ],
+      [
+       "summertime",
+       [
+        "text"
+       ]
+      ],
+      [
+       "summit",
+       [
+        "text"
+       ]
+      ],
+      [
+       "sums",
+       [
+        "text"
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "query": "étranger",
+   "options": {},
+   "results": [
+    {
+     "id": "five",
+     "score": 2.6120589824756006,
+     "terms": [
+      "étranger"
+     ],
+     "queryTerms": [
+      "étranger"
+     ],
+     "match": [
+      [
+       "étranger",
+       [
+        "title"
+       ]
+      ]
+     ]
+    }
+   ],
+   "loadedResults": [
+    {
+     "id": "five",
+     "score": 2.6120589824756006,
+     "terms": [
+      "étranger"
+     ],
+     "queryTerms": [
+      "étranger"
+     ],
+     "match": [
+      [
+       "étranger",
+       [
+        "title"
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "query": "moby",
+   "options": {
+    "fields": [
+     "text"
+    ]
+   },
+   "results": [],
+   "loadedResults": []
+  },
+  {
+   "query": "sky",
+   "options": {
+    "fuzzy": 1,
+    "prefix": true,
+    "bm25": {
+     "k": 1.5,
+     "b": 0.5,
+     "d": 0.3
+    }
+   },
+   "results": [
+    {
+     "id": 3,
+     "score": 1.9868060784093091,
+     "terms": [
+      "sky"
+     ],
+     "queryTerms": [
+      "sky"
+     ],
+     "match": [
+      [
+       "sky",
+       [
+        "text"
+       ]
+      ]
+     ]
+    }
+   ],
+   "loadedResults": [
+    {
+     "id": 3,
+     "score": 1.9868060784093091,
+     "terms": [
+      "sky"
+     ],
+     "queryTerms": [
+      "sky"
+     ],
+     "match": [
+      [
+       "sky",
+       [
+        "text"
+       ]
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "suggestions": [
+  {
+   "query": "zen ar",
+   "results": [
+    {
+     "suggestion": "zen archery art",
+     "terms": [
+      "zen",
+      "archery",
+      "art"
+     ],
+     "score": 10.311872492377045
+    },
+    {
+     "suggestion": "zen art",
+     "terms": [
+      "zen",
+      "art"
+     ],
+     "score": 3.3789005634407987
+    }
+   ]
+  },
+  {
+   "query": "sum",
+   "results": [
+    {
+     "suggestion": "sum sums summit summertime summer",
+     "terms": [
+      "sum",
+      "sums",
+      "summit",
+      "summertime",
+      "summer"
+     ],
+     "score": 6.600775996532501
+    }
+   ]
+  }
+ ]
+}

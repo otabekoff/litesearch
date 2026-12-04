@@ -1,0 +1,11 @@
+/target
+node_modules/
+# Build outputs of the npm package (npm run build)
+/packages/litesearch/dist/
+/packages/litesearch/wasm/
+*.tgz
+# VitePress example
+/examples/vitepress/docs/.vitepress/dist/
+/examples/vitepress/docs/.vitepress/cache/
+# The original MiniSearch repository, kept for reference with its own git history
+/minisearch/
