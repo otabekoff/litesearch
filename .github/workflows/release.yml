@@ -44,6 +44,7 @@ jobs:
           version="${GITHUB_REF_NAME#v}"
           test "$(node -p "require('./packages/litesearch/package.json').version")" = "$version"
           grep -q "^version = \"$version\"" Cargo.toml
+          grep -q "^## $version " CHANGELOG.md || { echo "CHANGELOG.md has no '## $version' section"; exit 1; }
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
       - name: Check what is already published
@@ -95,5 +96,11 @@ jobs:
             exit 0
           fi
           npm pack
+          # The notes are this version's CHANGELOG.md section.
+          version="${GITHUB_REF_NAME#v}"
+          awk -v v="$version" '/^## / { if (found) exit; found = index($0, "## " v " ") == 1; next } found' \
+            ../../CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          echo "" >> "$RUNNER_TEMP/notes.md"
+          echo "Packages: [npm](https://www.npmjs.com/package/@mohirlab/litesearch/v/$version) · [crates.io](https://crates.io/crates/litesearch/$version)" >> "$RUNNER_TEMP/notes.md"
           gh release create "$GITHUB_REF_NAME" mohirlab-litesearch-*.tgz --title "$GITHUB_REF_NAME" \
-            --notes "See [CHANGELOG.md](https://github.com/${{ github.repository }}/blob/main/CHANGELOG.md)."
+            --notes-file "$RUNNER_TEMP/notes.md"
