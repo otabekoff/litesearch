@@ -103,6 +103,95 @@ LiteSearch too, replace `minisearch` with a package manager override instead:
 { "overrides": { "minisearch": "npm:@mohirlab/litesearch@^0.1.0" } }
 ```
 
+## Site search for large static sites
+
+The MiniSearch API loads the whole index into the browser, so it suits small
+and medium sites. For large sites, `@mohirlab/litesearch/site` reads only the
+part of the index each query needs, so a query costs about the same whatever
+the size of the site. It is a replacement for Pagefind, and was built for
+[mohirdox](https://github.com/otabekoff/mohirdox) (Uzbek programming lessons)
+and sites like it.
+
+**1. Build the search pack** after the site is built: it reads the HTML pages
+(any static site generator) and writes one file, `litesearch/index.pack`.
+
+```sh
+npx litesearch-site --site dist --clean-urls
+# VitePress: npx litesearch-site --site docs/.vitepress/dist --preset vitepress --clean-urls
+```
+
+or in VitePress, as a `buildEnd` hook:
+
+```js
+// .vitepress/config.js
+import { liteSearchBuildEnd, liteSearchDev } from '@mohirlab/litesearch/site/vitepress'
+
+export default defineConfig({
+  buildEnd: liteSearchBuildEnd(),
+  vite: { plugins: [liteSearchDev()] } // search in `vitepress dev`, with the last built pack
+})
+```
+
+**2. Search** from the browser:
+
+```js
+import { SiteSearch } from '@mohirlab/litesearch/site'
+
+const search = await SiteSearch.open('/litesearch/index.pack')
+search.preload(partialQuery) // while typing: loads what the query will need
+
+const { results } = await search.search("o'zgaruvchilar")
+for (const result of results.slice(0, 6)) {
+  const { url, pageTitle, title, excerpt, sections } = await result.data()
+  // excerpt is HTML: the matching words are in <mark>
+}
+```
+
+What it does differently:
+
+- **One file, read with HTTP range requests.** The server needs nothing more
+  than static hosting with range support (Vercel, Netlify, GitHub Pages,
+  Cloudflare Pages, nginx…; without it, the file is read whole once).
+  There are no thousands of small files to deploy.
+- **The best results of every word come first.** Scores are computed when the
+  pack is built, and each word's best sections are stored with the word, so a
+  query reads a few kilobytes per word, not a list that grows with the site.
+- **Typo tolerance** (Damerau-Levenshtein, one typo from 4 letters, two from
+  8), **completions** of the word being typed, and **word roots**:
+  `massivlarning` finds `massiv`, `massivlar`, `massivni`…
+- **Uzbek:** `o'zgaruvchi`, `o‘zgaruvchi`, `oʻzgaruvchi` and `ozgaruvchi` are
+  the same word; Cyrillic finds Latin (`ўзгарувчи`); a query typed with a
+  Russian keyboard layout is understood (`сщтыщду` → `console`).
+- **Code:** `addEventListener` is found by `event listener`; `c++` and `c#`
+  are words; code blocks are indexed in their own field.
+- **Results by section:** headings are anchors, results link to the section,
+  with the page's other matching sections and excerpts with highlighting.
+- **Small:** the client is 7 KB (minified and gzipped), with no WebAssembly.
+  The builder is Rust: natively (`cargo install litesearch --features cli`)
+  or as WebAssembly in Node, with the same output.
+
+Measured on mohirdox (1,215 pages, 14,132 sections) against Pagefind with
+mohirdox's own query preparation, in Chrome with a throttled mobile connection
+(150 ms round trips, 2 Mbit/s), 24 typical queries:
+
+| | Pagefind | LiteSearch site |
+|---|---:|---:|
+| First search on a new visit: data | 164 KB | **48 KB** |
+| First search: time until results show | 1,685 ms | **1,020 ms** |
+| 24 searches in a session: data | 1,136 KB | **581 KB** |
+| Following searches: time until results show | 530 ms | 536 ms |
+
+Result quality, on 1,569 known-item queries made from section headings (is
+the right page among the first 5?):
+
+| Query | Pagefind | LiteSearch site |
+|---|---:|---:|
+| exact heading | 76.0% | **99.8%** |
+| with other suffixes (`-larning`, `-ni`…) | 80.5% | **96.9%** |
+| with a typo | 17.2% | **98.9%** |
+| without apostrophes | 11.3% | **99.0%** |
+| in Cyrillic | 0.8% | **98.0%** |
+
 ## Performance
 
 These are operations per second on MiniSearch's benchmark corpus (14,097

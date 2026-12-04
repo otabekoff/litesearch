@@ -17,3 +17,18 @@ serde_json = { version = "1", features = ["raw_value"] }
 rustc-hash = "2"
 smallvec = { version = "1", features = ["union", "const_generics"] }
 
+miniz_oxide = { version = "0.8", optional = true }
+
+[features]
+# Site search: pack builder for static sites (see src/site).
+site = ["dep:miniz_oxide"]
+# The `litesearch-site` command line tool.
+cli = ["site"]
+
+[[bin]]
+name = "litesearch-site"
+path = "src/bin/litesearch-site.rs"
+required-features = ["cli"]
+
+[package.metadata.docs.rs]
+features = ["site"]

@@ -1,7 +1,7 @@
 {
   "name": "@mohirlab/litesearch",
   "version": "0.1.1",
-  "description": "Blazingly fast full-text search engine for browser and Node: MiniSearch's API, powered by Rust and WebAssembly",
+  "description": "Blazingly fast full-text search for browser and Node: MiniSearch's API, and site search for large static sites, powered by Rust",
   "author": "Otabek Sadiridinov (https://github.com/otabekoff)",
   "homepage": "https://github.com/otabekoff/litesearch#readme",
   "bugs": {
@@ -38,12 +38,34 @@
       "types": "./types/vite.d.ts",
       "default": "./src/vite.js"
     },
+    "./site": {
+      "import": {
+        "types": "./types/site.d.ts",
+        "default": "./src/site/index.js"
+      },
+      "require": {
+        "types": "./types/site.d.cts",
+        "default": "./dist/site.cjs"
+      },
+      "default": "./src/site/index.js"
+    },
+    "./site/build": {
+      "types": "./types/site-build.d.ts",
+      "default": "./src/site/build.js"
+    },
+    "./site/vitepress": {
+      "types": "./types/site-vitepress.d.ts",
+      "default": "./src/site/vitepress.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [
+    "bin",
     "src",
     "wasm/litesearch_wasm.js",
     "wasm/litesearch_wasm_bytes.js",
+    "site-build/litesearch_site_wasm.js",
+    "site-build/litesearch_site_wasm_bg.wasm",
     "dist",
     "types"
   ],
@@ -61,7 +83,11 @@
     "rust",
     "vitepress",
     "webassembly",
-    "bm25"
+    "bm25",
+    "site search",
+    "static site",
+    "pagefind",
+    "uzbek"
   ],
   "license": "MIT",
   "repository": {
@@ -93,5 +119,8 @@
   },
   "publishConfig": {
     "access": "public"
+  },
+  "bin": {
+    "litesearch-site": "./bin/litesearch-site.js"
   }
 }

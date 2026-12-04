@@ -16,6 +16,11 @@ and its serialized indexes are interchangeable with MiniSearch's.
   engine of [VitePress local search](#vitepress).
 - **Rust crate** ([`crates/litesearch`](crates/litesearch)): the engine itself,
   usable directly from Rust.
+- **Site search** ([`@mohirlab/litesearch/site`](#site-search-for-large-sites)):
+  search for large static sites, a replacement for Pagefind. A query reads
+  only the part of the index it needs, so its cost does not grow with the
+  site. Built for [mohirdox](https://github.com/otabekoff/mohirdox) and sites
+  like it, with typo tolerance and Uzbek-aware matching.
 
 ```js
 import LiteSearch from '@mohirlab/litesearch'
@@ -118,6 +123,43 @@ MiniSearch everywhere, so build-time indexing runs on LiteSearch too.
 Both setups were tested with VitePress 1.6 in Chrome, in dev and production
 builds.
 
+## Site search for large sites
+
+MiniSearch-style search, LiteSearch included, loads the whole index into the
+browser. On mohirdox (1,215 pages, 10 MB of text) that is 10.7 MB of JSON,
+1.6–2.5 MB compressed, before the first search. Faster code does not shrink
+the download, so large sites need a different design:
+
+- **One pack file, read with HTTP range requests.** Static hosting is enough.
+- **Impact-ordered postings.** Scores are computed at build time and each
+  word stores its best sections, so a query reads a few kilobytes per word
+  instead of lists that grow with the site.
+- **Matching for real users:** typos, completions, Uzbek word roots
+  (`massivlarning` → `massiv`), every apostrophe form and none
+  (`o‘zgaruvchi`, `ozgaruvchi`), Cyrillic, a Russian keyboard layout
+  (`сщтыщду` → `console`), camelCase words and `c++`.
+- **A 7 KB client**, no WebAssembly in the browser; the builder is Rust,
+  natively or as WebAssembly in Node, and reads any static site's HTML.
+
+```sh
+npx litesearch-site --site dist --clean-urls
+```
+
+```js
+import { SiteSearch } from '@mohirlab/litesearch/site'
+const search = await SiteSearch.open('/litesearch/index.pack')
+const { results } = await search.search("o'zgaruvchilar")
+const { url, title, excerpt } = await results[0].data()
+```
+
+Against Pagefind on mohirdox, with mohirdox's own query preparation, in Chrome
+with a throttled mobile connection: the first search of a visit downloads
+48 KB instead of 164 KB and shows results in 1.0 s instead of 1.7 s, and the
+right page is in the first five results for 98–99.8% of known-item queries
+(exact, with other suffixes, typos, no apostrophes, Cyrillic) where Pagefind
+finds 0.8–80.5%. See the [package README](packages/litesearch#site-search-for-large-static-sites)
+for the setup, VitePress integration and all measurements.
+
 ## Correctness
 
 LiteSearch behaves like MiniSearch down to details that change results: score
@@ -177,6 +219,9 @@ built so that bad input produces ordinary errors:
 ```
 crates/litesearch/        Rust engine: radix tree, fuzzy search, BM25+, queries, serialization
 crates/litesearch-wasm/   WebAssembly bindings (wasm-bindgen) used by the npm package
+crates/litesearch/src/site/        Site search: HTML extraction, text analysis, pack builder
+crates/litesearch-site-wasm/       The site search builder as WebAssembly, for Node
+packages/litesearch/src/site/      Site search client, Node builder API, VitePress integration
 packages/litesearch/      npm package: MiniSearch-compatible JavaScript API, tests, benchmarks
 examples/vitepress/       VitePress site using LiteSearch for local search
 scripts/gen-unicode.mjs   Generates the tokenizer's Unicode tables from the JS engine

@@ -81,3 +81,34 @@ writeFileSync(join(pkg, 'dist/SearchableMap.cjs'),
 
 const kb = (n) => (n / 1024).toFixed(1) + ' KB'
 console.log(`wasm: ${kb(bytes.length)} (${kb(gzipSync(bytes).length)} gzipped), embedded: ${kb(deflated.length)}`)
+
+// The site search: the client as CommonJS, and the builder for Node
+// (crates/litesearch-site-wasm, optimized for speed, loaded from a file).
+await esbuild.build({
+  entryPoints: [join(pkg, 'src/site/index.js')],
+  bundle: true,
+  format: 'cjs',
+  platform: 'neutral',
+  target: 'es2020',
+  outfile: join(pkg, 'dist/site.cjs'),
+  logLevel: 'warning'
+})
+const siteDir = join(pkg, 'site-build')
+run('cargo', ['build', '-p', 'litesearch-site-wasm', '--release', '--target', 'wasm32-unknown-unknown'], {
+  env: { ...process.env, CARGO_PROFILE_RELEASE_OPT_LEVEL: '3' }
+})
+rmSync(siteDir, { recursive: true, force: true })
+mkdirSync(siteDir)
+run('wasm-bindgen', [
+  join(root, 'target/wasm32-unknown-unknown/release/litesearch_site_wasm.wasm'),
+  '--out-dir', siteDir,
+  '--target', 'web',
+  '--omit-default-module-path',
+  '--no-typescript'
+])
+const siteWasm = join(siteDir, 'litesearch_site_wasm_bg.wasm')
+if (wasmOpt && existsSync(wasmOpt)) {
+  run(process.execPath, [wasmOpt, siteWasm, '-O3', '--enable-bulk-memory', '--enable-nontrapping-float-to-int',
+    '--enable-sign-ext', '--enable-mutable-globals', '--enable-reference-types', '--enable-multivalue', '-o', siteWasm])
+}
+console.log(`site builder wasm: ${kb(readFileSync(siteWasm).length)}`)

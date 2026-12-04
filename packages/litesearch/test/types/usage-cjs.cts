@@ -19,3 +19,9 @@ const map = new SearchableMap<number>()
 map.set('a', 1)
 
 void [results, suggestions, query, loaded, named, viaDefault]
+
+import site = require('@mohirlab/litesearch/site')
+void site.SiteSearch.open(new Uint8Array(0)).then(async (s) => {
+  const r: site.SiteSearchResponse = await s.search('x')
+  void r.results.length
+})

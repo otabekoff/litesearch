@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/litesearch", "crates/litesearch-wasm"]
+members = ["crates/litesearch", "crates/litesearch-wasm", "crates/litesearch-site-wasm"]
 resolver = "2"
 
 [workspace.package]

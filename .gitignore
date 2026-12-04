@@ -3,6 +3,7 @@ node_modules/
 # Build outputs of the npm package (npm run build)
 /packages/litesearch/dist/
 /packages/litesearch/wasm/
+/packages/litesearch/site-build/
 *.tgz
 # VitePress example
 /examples/vitepress/docs/.vitepress/dist/
