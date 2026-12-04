@@ -1,6 +1,6 @@
 // Compile-only check of the type declarations: npx tsc -p test/types
-import LiteSearch, { type SearchResult, type Options, type Suggestion } from 'litesearch'
-import SearchableMap from 'litesearch/SearchableMap'
+import LiteSearch, { type SearchResult, type Options, type Suggestion } from '@mohirlab/litesearch'
+import SearchableMap from '@mohirlab/litesearch/SearchableMap'
 
 type Doc = { id: number, title: string, text: string, category?: string }
 

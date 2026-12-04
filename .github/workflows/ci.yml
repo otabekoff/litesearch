@@ -64,7 +64,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: package
-          path: packages/litesearch/litesearch-*.tgz
+          path: packages/litesearch/*.tgz
 
   compat:
     name: Installed package (Node ${{ matrix.node }})
@@ -85,6 +85,6 @@ jobs:
         run: |
           mkdir consumer && cd consumer
           npm init -y > /dev/null
-          npm install ../litesearch-*.tgz
+          npm install ../*.tgz
           cp ../packages/litesearch/test/smoke.mjs .
           node smoke.mjs

@@ -1,7 +1,7 @@
 # LiteSearch
 
 [![CI](https://github.com/otabekoff/litesearch/actions/workflows/ci.yml/badge.svg)](https://github.com/otabekoff/litesearch/actions/workflows/ci.yml)
-[![npm](https://img.shields.io/npm/v/litesearch)](https://www.npmjs.com/package/litesearch)
+[![npm](https://img.shields.io/npm/v/@mohirlab/litesearch)](https://www.npmjs.com/package/@mohirlab/litesearch)
 [![crates.io](https://img.shields.io/crates/v/litesearch)](https://crates.io/crates/litesearch)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
@@ -18,7 +18,7 @@ and its serialized indexes are interchangeable with MiniSearch's.
   usable directly from Rust.
 
 ```js
-import LiteSearch from 'litesearch'
+import LiteSearch from '@mohirlab/litesearch'
 
 const liteSearch = new LiteSearch({ fields: ['title', 'text'], storeFields: ['title'] })
 liteSearch.addAll(documents)
@@ -96,7 +96,7 @@ LiteSearch, which reads MiniSearch's format.
 ```js
 // .vitepress/config.js
 import { defineConfig } from 'vitepress'
-import liteSearch from 'litesearch/vite'
+import liteSearch from '@mohirlab/litesearch/vite'
 
 export default defineConfig({
   themeConfig: { search: { provider: 'local' } },
@@ -110,7 +110,7 @@ MiniSearch everywhere, so build-time indexing runs on LiteSearch too.
 ```jsonc
 // package.json (npm). With pnpm use "pnpm": { "overrides": … }, with Yarn "resolutions".
 {
-  "overrides": { "minisearch": "npm:litesearch@^0.1.0" }
+  "overrides": { "minisearch": "npm:@mohirlab/litesearch@^0.1.0" }
 }
 ```
 

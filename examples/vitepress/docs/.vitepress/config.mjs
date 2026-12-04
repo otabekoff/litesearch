@@ -1,5 +1,5 @@
 import { defineConfig } from 'vitepress'
-import liteSearch from 'litesearch/vite'
+import liteSearch from '@mohirlab/litesearch/vite'
 
 export default defineConfig({
   title: 'LiteSearch × VitePress',

@@ -12,7 +12,7 @@ the same results.
 - MiniSearch's JSON serialization format: indexes built by MiniSearch load
   here, and the other way round
 
-The same engine powers the [`litesearch`](https://www.npmjs.com/package/litesearch)
+The same engine powers the [`@mohirlab/litesearch`](https://www.npmjs.com/package/@mohirlab/litesearch)
 npm package through WebAssembly.
 
 ```rust

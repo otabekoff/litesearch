@@ -13,11 +13,11 @@ benchmarks:
 It also uses about 3.5× less memory.
 
 ```sh
-npm install litesearch
+npm install @mohirlab/litesearch
 ```
 
 ```js
-import LiteSearch from 'litesearch'
+import LiteSearch from '@mohirlab/litesearch'
 
 const documents = [
   { id: 1, title: 'Moby Dick', text: 'Call me Ishmael. Some years ago...', category: 'fiction' },
@@ -59,13 +59,13 @@ LiteSearch supports all of it:
 - `autoSuggest`
 - `toJSON`, `loadJSON` and `loadJS` (plus their async versions), and
   `getDefault`
-- `litesearch/SearchableMap`
+- `@mohirlab/litesearch/SearchableMap`
 
 Switching is a one-line change:
 
 ```diff
 - import MiniSearch from 'minisearch'
-+ import MiniSearch from 'litesearch'
++ import MiniSearch from '@mohirlab/litesearch'
 ```
 
 Indexes serialized by MiniSearch load in LiteSearch, and the other way round.
@@ -76,7 +76,7 @@ LiteSearch adds three things:
 |---|---|
 | `await LiteSearch.init()` | Optional. Compiles the WebAssembly module asynchronously. Without it, the first `new LiteSearch()` compiles it synchronously (a few milliseconds). |
 | `liteSearch.free()` / `using` | Optional. Releases the index's memory at once instead of when the object is garbage collected. Useful when creating many indexes in a loop. |
-| `litesearch/vite` | A Vite plugin that makes `minisearch` imports resolve to LiteSearch (see VitePress below). |
+| `@mohirlab/litesearch/vite` | A Vite plugin that makes `minisearch` imports resolve to LiteSearch (see VitePress below). |
 
 ## VitePress
 
@@ -86,7 +86,7 @@ plugin:
 ```js
 // .vitepress/config.js
 import { defineConfig } from 'vitepress'
-import liteSearch from 'litesearch/vite'
+import liteSearch from '@mohirlab/litesearch/vite'
 
 export default defineConfig({
   themeConfig: { search: { provider: 'local' } },
@@ -100,7 +100,7 @@ LiteSearch too, replace `minisearch` with a package manager override instead:
 
 ```jsonc
 // package.json (npm). With pnpm use "pnpm": { "overrides": … }, with Yarn "resolutions".
-{ "overrides": { "minisearch": "npm:litesearch@^0.1.0" } }
+{ "overrides": { "minisearch": "npm:@mohirlab/litesearch@^0.1.0" } }
 ```
 
 ## Performance

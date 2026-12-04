@@ -12,7 +12,7 @@ First release: a Rust port of MiniSearch 7.2.0.
   - auto-suggestions
   - document removal and vacuuming
   - MiniSearch-compatible serialization, with a resumable loader
-- **npm package `litesearch`:** MiniSearch's JavaScript API on the Rust engine,
+- **npm package `@mohirlab/litesearch`:** MiniSearch's JavaScript API on the Rust engine,
   compiled to WebAssembly and embedded in the package.
   - Same results as MiniSearch, down to tie-breaking, term order and UTF-16
     semantics (emoji and lone surrogates included).
@@ -23,7 +23,7 @@ First release: a Rust port of MiniSearch 7.2.0.
   - Uses about 3.5× less memory.
   - The WebAssembly module is built for size and embedded deflate-compressed:
     about 102 KB minified and gzipped.
-- **`litesearch/vite`:** a Vite plugin to use LiteSearch in place of
+- **`@mohirlab/litesearch/vite`:** a Vite plugin to use LiteSearch in place of
   MiniSearch, for example in VitePress local search.
 - **LiteSearch-only additions:**
   - `LiteSearch.init()`, for asynchronous WebAssembly compilation
