@@ -75,7 +75,7 @@
   "devDependencies": {
     "binaryen": "^132.0.0",
     "esbuild": "^0.28.2",
-    "fast-check": "^3.23.2",
+    "fast-check": "^4.11.0",
     "minisearch": "^7.2.0",
     "tinybench": "^6.2.5",
     "typescript": "^7.0.2",
