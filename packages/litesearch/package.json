@@ -109,7 +109,7 @@
     "test:smoke": "node test/smoke.mjs"
   },
   "devDependencies": {
-    "binaryen": "^132.0.0",
+    "binaryen": "^134.0.0",
     "esbuild": "^0.28.2",
     "fast-check": "^3.23.2",
     "minisearch": "^7.2.0",
